@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VÓRTEX — Banda Oficial</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="logo">VÓRTEX</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#musica">Música</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li><a href="#banda">La Banda</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <p class="hero-tag">Nuevo álbum disponible</p>
+      <h1 class="hero-title">ECLIPSE<br><span>TOTAL</span></h1>
+      <p class="hero-sub">Rock alternativo desde Lima, Perú</p>
+      <div class="hero-btns">
+        <a href="#musica" class="btn btn-primary">Escuchar ahora</a>
+        <a href="#shows" class="btn btn-outline">Ver shows</a>
+      </div>
+    </div>
+    <div class="hero-bg-text">VÓRTEX</div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section class="seccion" id="musica">
+    <h2 class="seccion-title">Discografía</h2>
+    <div class="albums-grid">
+
+      <div class="album-card">
+        <div class="album-cover" style="background: linear-gradient(135deg, #ff4500, #1a1a2e);">
+          <span class="album-year">2024</span>
+        </div>
+        <h3>Eclipse Total</h3>
+        <p>Álbum · 12 canciones</p>
+        <div class="track-list">
+          <div class="track"><span>01</span> Fuego Interior</div>
+          <div class="track"><span>02</span> Sin Retorno</div>
+          <div class="track"><span>03</span> Tormenta</div>
+          <div class="track"><span>04</span> La Caída</div>
+        </div>
+        <button class="btn btn-primary" onclick="reproducir('Eclipse Total')">▶ Reproducir</button>
+      </div>
+
+      <div class="album-card">
+        <div class="album-cover" style="background: linear-gradient(135deg, #7b2ff7, #0d0d0d);">
+          <span class="album-year">2022</span>
+        </div>
+        <h3>Oscuridad</h3>
+        <p>Álbum · 10 canciones</p>
+        <div class="track-list">
+          <div class="track"><span>01</span> Noche Eterna</div>
+          <div class="track"><span>02</span> Vacío</div>
+          <div class="track"><span>03</span> Sombra</div>
+          <div class="track"><span>04</span> Abismo</div>
+        </div>
+        <button class="btn btn-primary" onclick="reproducir('Oscuridad')">▶ Reproducir</button>
+      </div>
+
+      <div class="album-card">
+        <div class="album-cover" style="background: linear-gradient(135deg, #00c9a7, #1a1a2e);">
+          <span class="album-year">2020</span>
+        </div>
+        <h3>Primer Golpe</h3>
+        <p>EP · 5 canciones</p>
+        <div class="track-list">
+          <div class="track"><span>01</span> Despertar</div>
+          <div class="track"><span>02</span> Raíces</div>
+          <div class="track"><span>03</span> Horizonte</div>
+          <div class="track"><span>04</span> Comienzo</div>
+        </div>
+        <button class="btn btn-primary" onclick="reproducir('Primer Golpe')">▶ Reproducir</button>
+      </div>
+
+    </div>
+    <!-- Mini Player -->
+    <div class="player" id="player">
+      <div class="player-info">
+        <div class="player-disc" id="playerDisc">🎵</div>
+        <div>
+          <p id="playerAlbum" class="player-album">—</p>
+          <p id="playerTrack" class="player-track">Selecciona un álbum</p>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button onclick="prevTrack()">⏮</button>
+        <button id="playBtn" onclick="togglePlay()">▶</button>
+        <button onclick="nextTrack()">⏭</button>
+      </div>
+      <div class="player-bar">
+        <div class="player-progress" id="progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWS -->
+  <section class="seccion dark" id="shows">
+    <h2 class="seccion-title">Próximos Shows</h2>
+    <div class="shows-list">
+      <div class="show-item">
+        <div class="show-date"><span class="day">15</span><span class="month">JUN</span></div>
+        <div class="show-info">
+          <h3>Mega Rock Festival</h3>
+          <p>📍 Estadio Nacional · Lima, Perú</p>
+        </div>
+        <a href="#contacto" class="btn btn-outline">Entradas</a>
+      </div>
+      <div class="show-item">
+        <div class="show-date"><span class="day">28</span><span class="month">JUN</span></div>
+        <div class="show-info">
+          <h3>Noche de Rock</h3>
+          <p>📍 La Noche · Barranco, Lima</p>
+        </div>
+        <a href="#contacto" class="btn btn-outline">Entradas</a>
+      </div>
+      <div class="show-item">
+        <div class="show-date"><span class="day">12</span><span class="month">JUL</span></div>
+        <div class="show-info">
+          <h3>Rock en el Parque</h3>
+          <p>📍 Parque Kennedy · Miraflores</p>
+        </div>
+        <a href="#contacto" class="btn btn-outline">Entradas</a>
+      </div>
+      <div class="show-item agotado">
+        <div class="show-date"><span class="day">05</span><span class="month">AGO</span></div>
+        <div class="show-info">
+          <h3>Vórtex Unplugged</h3>
+          <p>📍 Club Lima · San Isidro</p>
+        </div>
+        <span class="badge-agotado">Agotado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDA -->
+  <section class="seccion" id="banda">
+    <h2 class="seccion-title">La Banda</h2>
+    <div class="miembros-grid">
+      <div class="miembro-card">
+        <div class="miembro-avatar" style="background:linear-gradient(135deg,#ff4500,#330000);">🎤</div>
+        <h3>Diego Ramos</h3>
+        <p class="rol">Voz Principal</p>
+        <p class="bio">5 años en escena. Su voz intensa define el sonido de Vórtex.</p>
+      </div>
+      <div class="miembro-card">
+        <div class="miembro-avatar" style="background:linear-gradient(135deg,#7b2ff7,#1a0030);">🎸</div>
+        <h3>Sofía Quispe</h3>
+        <p class="rol">Guitarra Líder</p>
+        <p class="bio">Riffs únicos que han llevado a la banda al siguiente nivel.</p>
+      </div>
+      <div class="miembro-card">
+        <div class="miembro-avatar" style="background:linear-gradient(135deg,#00c9a7,#003d36);">🥁</div>
+        <h3>Martín Torres</h3>
+        <p class="rol">Batería</p>
+        <p class="bio">El motor rítmico de Vórtex. Energía pura detrás del kit.</p>
+      </div>
+      <div class="miembro-card">
+        <div class="miembro-avatar" style="background:linear-gradient(135deg,#f7c948,#3d2f00);">🎸</div>
+        <h3>Ana Flores</h3>
+        <p class="rol">Bajo</p>
+        <p class="bio">Las líneas de bajo que dan groove y profundidad al sonido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion dark" id="contacto">
+    <h2 class="seccion-title">Contacto</h2>
+    <div class="contacto-wrapper">
+      <div class="contacto-info">
+        <p>Para bookings, prensa y colaboraciones:</p>
+        <p>📧 <strong>contacto@vortexbanda.com</strong></p>
+        <p>📱 <strong>+51 987 654 321</strong></p>
+        <div class="redes">
+          <a href="#" class="red">Instagram</a>
+          <a href="#" class="red">Spotify</a>
+          <a href="#" class="red">YouTube</a>
+          <a href="#" class="red">Facebook</a>
+        </div>
+      </div>
+      <form class="contacto-form" onsubmit="enviarForm(event)">
+        <input type="text" placeholder="Tu nombre" required />
+        <input type="email" placeholder="Tu email" required />
+        <textarea placeholder="Tu mensaje..." rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <p id="formMsg" class="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2024 VÓRTEX — Todos los derechos reservados.</p>
+    <p class="footer-sub">Hecho con 🎸 en Lima, Perú</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
